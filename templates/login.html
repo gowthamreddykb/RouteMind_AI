@@ -1,6 +1,173 @@
 {% extends 'base.html' %}
 {% set hide_nav = true %}
 {% block title %}RouteMind AI – Email OTP Sign In{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* Quick Demo Card & Buttons Styling */
+  .demo-login-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 1.25rem;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s ease;
+  }
+  .demo-login-card:hover {
+    border-color: #CBD5E1;
+    background: #FAFCFE;
+  }
+  .demo-card-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: #475569;
+    text-transform: uppercase;
+  }
+  .demo-card-chip {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #0F766E;
+    background: #CCFBF1;
+    border-radius: 20px;
+    padding: 3px 9px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .demo-btn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .demo-btn {
+    background: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    text-decoration: none;
+    user-select: none;
+  }
+  .demo-btn:active {
+    transform: translateY(0) scale(0.97);
+  }
+  
+  /* Dispatcher Button */
+  .demo-btn-dispatcher i {
+    color: #0D9488;
+    transition: transform 0.2s ease;
+  }
+  .demo-btn-dispatcher:hover {
+    background: #F0FDFA;
+    border-color: #0D9488;
+    color: #0F766E;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.18);
+    transform: translateY(-2px);
+  }
+  .demo-btn-dispatcher:hover i {
+    transform: scale(1.15);
+  }
+  .demo-btn-dispatcher.is-active {
+    background: #0D9488;
+    border-color: #0D9488;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+  }
+  .demo-btn-dispatcher.is-active i {
+    color: #FFFFFF;
+  }
+
+  /* Manager Button */
+  .demo-btn-manager i {
+    color: #6366F1;
+    transition: transform 0.2s ease;
+  }
+  .demo-btn-manager:hover {
+    background: #EEF2FF;
+    border-color: #6366F1;
+    color: #4338CA;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.18);
+    transform: translateY(-2px);
+  }
+  .demo-btn-manager:hover i {
+    transform: scale(1.15);
+  }
+  .demo-btn-manager.is-active {
+    background: #6366F1;
+    border-color: #6366F1;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+  }
+  .demo-btn-manager.is-active i {
+    color: #FFFFFF;
+  }
+
+  /* Admin Button */
+  .demo-btn-admin i {
+    color: #D97706;
+    transition: transform 0.2s ease;
+  }
+  .demo-btn-admin:hover {
+    background: #FFFBEB;
+    border-color: #D97706;
+    color: #B45309;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.18);
+    transform: translateY(-2px);
+  }
+  .demo-btn-admin:hover i {
+    transform: scale(1.15);
+  }
+  .demo-btn-admin.is-active {
+    background: #D97706;
+    border-color: #D97706;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+  }
+  .demo-btn-admin.is-active i {
+    color: #FFFFFF;
+  }
+
+  /* Secondary OTP Pill Link */
+  .demo-otp-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    color: #475569;
+    text-decoration: none;
+    background: transparent;
+    transition: all 0.2s ease;
+  }
+  .demo-otp-pill:hover {
+    background: #F1F5F9;
+    color: #0F172A;
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  /* Autofill pulse effect on login input fields */
+  .input-filled-pulse {
+    border-color: #0D9488 !important;
+    background-color: #F0FDFA !important;
+    transition: background-color 0.4s ease, border-color 0.4s ease;
+  }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="login-container-bg">
   <div class="login-main-card shadow-lg" style="max-width: 980px; width: 100%;">
@@ -80,31 +247,34 @@
           </button>
         </form>
 
-        <!-- One-Click Quick Demo Sign In Autofill -->
-        <div class="mb-3 p-2.5 rounded-3 bg-light border">
-          <div class="d-flex justify-content-between align-items-center mb-1.5">
-            <span class="small fw-bold text-secondary text-uppercase" style="font-size: 0.70rem; letter-spacing: 0.5px;">
-              <i class="bi bi-person-check-fill text-teal me-1"></i> Quick Demo Sign In
+        <!-- One-Click Quick Demo Sign In Autofill Card -->
+        <div class="demo-login-card">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="demo-card-title">
+              <i class="bi bi-person-badge-fill me-1" style="color: #0D9488;"></i> Quick Demo Sign In
             </span>
-            <span class="badge bg-secondary-subtle text-secondary" style="font-size: 0.65rem;">Click to Autofill</span>
+            <span class="demo-card-chip">
+              <i class="bi bi-cursor-fill me-1"></i>Click to Autofill
+            </span>
           </div>
-          <div class="d-flex flex-wrap gap-1.5">
-            <button type="button" class="btn btn-outline-secondary btn-sm py-1 px-2" style="font-size: 0.75rem;" onclick="fillDemo('dispatcher@routemind.ai', 'dispatcher123')">
-              <i class="bi bi-truck me-1"></i> Dispatcher
+          <div class="demo-btn-grid">
+            <button type="button" class="demo-btn demo-btn-dispatcher" onclick="fillDemo('dispatcher@routemind.ai', 'dispatcher123', this)" title="Autofill Dispatcher credentials">
+              <i class="bi bi-truck fs-6"></i> Dispatcher
             </button>
-            <button type="button" class="btn btn-outline-secondary btn-sm py-1 px-2" style="font-size: 0.75rem;" onclick="fillDemo('manager@routemind.ai', 'manager123')">
-              <i class="bi bi-briefcase me-1"></i> Manager
+            <button type="button" class="demo-btn demo-btn-manager" onclick="fillDemo('manager@routemind.ai', 'manager123', this)" title="Autofill Operations Manager credentials">
+              <i class="bi bi-briefcase fs-6"></i> Manager
             </button>
-            <button type="button" class="btn btn-outline-secondary btn-sm py-1 px-2" style="font-size: 0.75rem;" onclick="fillDemo('admin@routemind.ai', 'admin123')">
-              <i class="bi bi-shield-check me-1"></i> Admin
+            <button type="button" class="demo-btn demo-btn-admin" onclick="fillDemo('admin@routemind.ai', 'admin123', this)" title="Autofill Super Admin credentials">
+              <i class="bi bi-shield-check fs-6"></i> Admin
             </button>
           </div>
         </div>
 
         <!-- Alternative OTP Link -->
         <div class="text-center mb-3">
-          <a href="javascript:void(0)" onclick="requestOtpMode()" class="small text-decoration-none text-muted">
-            <i class="bi bi-envelope-check me-1 text-primary"></i> Prefer passwordless sign in? Use Email OTP
+          <a href="javascript:void(0)" onclick="requestOtpMode()" class="demo-otp-pill">
+            <i class="bi bi-envelope-check text-primary"></i>
+            <span>Prefer passwordless sign in? <span class="text-primary fw-semibold">Use Email OTP</span></span>
           </a>
         </div>
 
@@ -118,14 +288,28 @@
 </div>
 
 <script>
-function fillDemo(email, pass) {
+function fillDemo(email, pass, btnEl) {
   const emailInput = document.getElementById('loginEmail');
   const passInput = document.getElementById('loginPassword');
   if (emailInput && passInput) {
     emailInput.value = email;
     passInput.value = pass;
-    const btn = document.getElementById('loginSubmitBtn');
-    if (btn) btn.focus();
+
+    // Visual feedback: pulse the input containers
+    const inputGroups = document.querySelectorAll('.login-input-group');
+    inputGroups.forEach(g => {
+      g.classList.add('input-filled-pulse');
+      setTimeout(() => g.classList.remove('input-filled-pulse'), 500);
+    });
+
+    // Toggle active state on buttons
+    document.querySelectorAll('.demo-btn').forEach(b => b.classList.remove('is-active'));
+    if (btnEl) {
+      btnEl.classList.add('is-active');
+    }
+
+    const submitBtn = document.getElementById('loginSubmitBtn');
+    if (submitBtn) submitBtn.focus();
   }
 }
 
