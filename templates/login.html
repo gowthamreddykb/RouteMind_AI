@@ -10,7 +10,7 @@
     border: 1px solid #E2E8F0;
     border-radius: 14px;
     padding: 14px 16px;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     transition: all 0.2s ease;
   }
@@ -139,26 +139,6 @@
     color: #FFFFFF;
   }
 
-  /* Secondary OTP Pill Link */
-  .demo-otp-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 16px;
-    border-radius: 20px;
-    font-size: 0.82rem;
-    color: #475569;
-    text-decoration: none;
-    background: transparent;
-    transition: all 0.2s ease;
-  }
-  .demo-otp-pill:hover {
-    background: #F1F5F9;
-    color: #0F172A;
-    text-decoration: none;
-    transform: translateY(-1px);
-  }
-
   /* Autofill pulse effect on login input fields */
   .input-filled-pulse {
     border-color: #0D9488 !important;
@@ -269,19 +249,6 @@
             </button>
           </div>
         </div>
-
-        <!-- Alternative OTP Link -->
-        <div class="text-center mb-3">
-          <a href="javascript:void(0)" onclick="requestOtpMode()" class="demo-otp-pill">
-            <i class="bi bi-envelope-check text-primary"></i>
-            <span>Prefer passwordless sign in? <span class="text-primary fw-semibold">Use Email OTP</span></span>
-          </a>
-        </div>
-
-        <!-- Bottom Help & Clearance Link -->
-        <div class="text-center pt-2 border-top">
-          <span class="small text-muted">Need system access? <a href="javascript:void(0)" onclick="showToast('Contact administrator at admin@routemind.ai for personnel clearance.', 'info')" class="text-primary text-decoration-none fw-semibold">Contact Administrator</a></span>
-        </div>
       </div>
     </div>
   </div>
@@ -336,27 +303,6 @@ function handleLoginSubmit(e) {
     btnText.innerHTML = 'Signing in...';
     spinner.classList.remove('d-none');
   }
-}
-
-function requestOtpMode() {
-  const emailInput = document.getElementById('loginEmail');
-  const emailVal = emailInput ? emailInput.value.trim() : '';
-  if (!emailVal) {
-    showToast('Please enter your registered email or Login ID first.', 'warning');
-    if (emailInput) emailInput.focus();
-    return;
-  }
-  // Create dynamic form to request OTP without password
-  const form = document.createElement('form');
-  form.method = 'POST';
-  form.action = '/auth/login';
-  const input = document.createElement('input');
-  input.type = 'hidden';
-  input.name = 'email';
-  input.value = emailVal;
-  form.appendChild(input);
-  document.body.appendChild(form);
-  form.submit();
 }
 </script>
 {% endblock %}
