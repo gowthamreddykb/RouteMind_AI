@@ -44,6 +44,9 @@ def seed_database(config_env=None):
                     is_active=True
                 )
                 db.session.add(u)
+            else:
+                u.password_hash = generate_password_hash(upass)
+                u.is_active = True
         db.session.commit()
         print(f"Users seeded: {User.query.count()}")
 
